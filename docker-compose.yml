@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+      - instance_data:/app/instance
+    environment:
+      - FLASK_ENV=development
+  command: sh -c "chmod +x /app/entrypoint.sh || true && sh /app/entrypoint.sh python app.py"
+
+volumes:
+  instance_data:
